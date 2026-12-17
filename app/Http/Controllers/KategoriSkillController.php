@@ -39,7 +39,7 @@ class KategoriSkillController extends Controller
     public function update(Request $request, string $current_team, KategoriSkill $kategori)
     {
         $validated = $request->validate([
-            'nama' => 'required|string|max:255|unique:kategori_skills,nama,' . $kategori->id,
+            'nama' => 'required|string|max:255|unique:kategori_skills,nama,'.$kategori->id,
         ]);
 
         $kategori->update($validated);

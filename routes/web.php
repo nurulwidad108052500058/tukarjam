@@ -1,8 +1,8 @@
 <?php
 
+use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\KategoriSkillController;
 use App\Http\Controllers\SkillController;
-use App\Http\Controllers\KatalogController;
 use App\Http\Middleware\EnsureTeamMembership;
 use Illuminate\Support\Facades\Route;
 

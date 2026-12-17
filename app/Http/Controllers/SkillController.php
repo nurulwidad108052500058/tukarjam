@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Skill;
 use App\Models\KategoriSkill;
+use App\Models\Skill;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
