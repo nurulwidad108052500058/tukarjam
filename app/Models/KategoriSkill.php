@@ -11,6 +11,7 @@ class KategoriSkill extends Model
         'nama',
     ];
 
+    /** @return HasMany<Skill, $this> */
     public function skills(): HasMany
     {
         return $this->hasMany(Skill::class, 'kategori_skill_id');

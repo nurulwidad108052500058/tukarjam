@@ -4,12 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\KategoriSkill;
 use App\Models\Skill;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class SkillController extends Controller
 {
-    public function index(string $current_team)
+    public function index(string $current_team): View
     {
         $skills = auth()->user()
             ->skills()
@@ -20,14 +22,14 @@ class SkillController extends Controller
         return view('skill.index', compact('skills'));
     }
 
-    public function create(string $current_team)
+    public function create(string $current_team): View
     {
         $kategori = KategoriSkill::all();
 
         return view('skill.create', compact('kategori'));
     }
 
-    public function store(Request $request, string $current_team)
+    public function store(Request $request, string $current_team): RedirectResponse
     {
         $validated = $request->validate([
             'kategori_skill_id' => 'required|exists:kategori_skills,id',
@@ -48,7 +50,7 @@ class SkillController extends Controller
             ->with('success', 'Skill berhasil ditambahkan.');
     }
 
-    public function edit(string $current_team, Skill $skill)
+    public function edit(string $current_team, Skill $skill): View
     {
         abort_if($skill->user_id !== auth()->id(), 403);
 
@@ -57,7 +59,7 @@ class SkillController extends Controller
         return view('skill.edit', compact('skill', 'kategori'));
     }
 
-    public function update(Request $request, string $current_team, Skill $skill)
+    public function update(Request $request, string $current_team, Skill $skill): RedirectResponse
     {
         abort_if($skill->user_id !== auth()->id(), 403);
 
@@ -84,7 +86,7 @@ class SkillController extends Controller
             ->with('success', 'Skill berhasil diperbarui.');
     }
 
-    public function destroy(string $current_team, Skill $skill)
+    public function destroy(string $current_team, Skill $skill): RedirectResponse
     {
         abort_if($skill->user_id !== auth()->id(), 403);
 

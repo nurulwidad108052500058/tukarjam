@@ -69,6 +69,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             : $initials;
     }
 
+    /** @return HasMany<Skill, $this> */
     public function skills(): HasMany
     {
         return $this->hasMany(Skill::class);

@@ -4,11 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\KategoriSkill;
 use App\Models\Skill;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
 class KatalogController extends Controller
 {
-    public function index(Request $request, string $current_team)
+    public function index(Request $request, string $current_team): View
     {
         $query = Skill::with(['user', 'kategori']);
 
@@ -38,7 +39,7 @@ class KatalogController extends Controller
         return view('katalog.index', compact('skills', 'kategori'));
     }
 
-    public function show(string $current_team, Skill $skill)
+    public function show(string $current_team, Skill $skill): View
     {
         $skill->load(['user', 'kategori']);
 
