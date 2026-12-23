@@ -5,6 +5,7 @@ use App\Http\Controllers\KategoriSkillController;
 use App\Http\Controllers\SkillController;
 use App\Http\Middleware\EnsureTeamMembership;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SesiController;
 
 Route::view('/', 'welcome')->name('home');
 
@@ -25,6 +26,13 @@ Route::prefix('{current_team}')
 
         Route::get('katalog/{skill}', [KatalogController::class, 'show'])
             ->name('katalog.show');
+
+        // Route Pengajuan Sesi
+        Route::get('sesi/{skill}/create', [SesiController::class, 'create'])
+            ->name('sesi.create');
+
+        Route::post('sesi/{skill}', [SesiController::class, 'store'])
+            ->name('sesi.store');
     });
 
-require __DIR__.'/settings.php';
+require __DIR__ . '/settings.php';
