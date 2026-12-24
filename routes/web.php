@@ -33,6 +33,15 @@ Route::prefix('{current_team}')
 
         Route::post('sesi/{skill}', [SesiController::class, 'store'])
             ->name('sesi.store');
+
+        Route::get('sesi', [SesiController::class, 'index'])
+            ->name('sesi.index');
+
+        Route::post('sesi/{sesi}/terima', [SesiController::class, 'terima'])
+            ->name('sesi.terima');
+
+        Route::post('sesi/{sesi}/tolak', [SesiController::class, 'tolak'])
+            ->name('sesi.tolak');
     });
 
 require __DIR__ . '/settings.php';

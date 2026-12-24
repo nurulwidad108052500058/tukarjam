@@ -1,0 +1,64 @@
+
+<x-layouts::app.sidebar :title="'Sesi Saya'">
+    <flux:main>
+        <div class="mx-auto max-w-5xl space-y-6">
+            <h1 class="text-2xl font-semibold">Sesi Saya</h1>
+
+            <div class="space-y-6">
+                <section>
+                    <h2 class="mb-4 text-lg font-semibold">Sesi Masuk</h2>
+
+                    @forelse ($sesiSebagaiPemberi as $sesi)
+                        <div class="mb-4 rounded-xl border border-zinc-200 p-4 dark:border-zinc-700">
+                            <h3 class="font-semibold">{{ $sesi->skill->title }}</h3>
+                            <p>Pemohon: {{ $sesi->penerima->name }}</p>
+                            <p>Jadwal: {{ $sesi->jadwal_mulai }}</p>
+                            <p>Durasi: {{ $sesi->durasi_jam }} jam</p>
+                            <p>Lokasi: {{ $sesi->lokasi }}</p>
+                            <p>Status: {{ ucfirst($sesi->status) }}</p>
+
+                            @if ($sesi->status === 'diajukan')
+                                <div class="mt-4 flex gap-2">
+                                    <form method="POST"
+                                        action="{{ route('sesi.terima', ['current_team' => request()->route('current_team'), 'sesi' => $sesi->id]) }}">
+                                        @csrf
+                                        <button type="submit" class="rounded-lg bg-green-600 px-4 py-2 text-white">
+                                            Terima
+                                        </button>
+                                    </form>
+
+                                    <form method="POST"
+                                        action="{{ route('sesi.tolak', ['current_team' => request()->route('current_team'), 'sesi' => $sesi->id]) }}">
+                                        @csrf
+                                        <button type="submit" class="rounded-lg bg-red-600 px-4 py-2 text-white">
+                                            Tolak
+                                        </button>
+                                    </form>
+                                </div>
+                            @endif
+                        </div>
+                    @empty
+                        <p class="text-zinc-500">Belum ada sesi masuk.</p>
+                    @endforelse
+                </section>
+
+                <section>
+                    <h2 class="mb-4 text-lg font-semibold">Sesi Diajukan</h2>
+
+                    @forelse ($sesiSebagaiPenerima as $sesi)
+                        <div class="mb-4 rounded-xl border border-zinc-200 p-4 dark:border-zinc-700">
+                            <h3 class="font-semibold">{{ $sesi->skill->title }}</h3>
+                            <p>Pemberi: {{ $sesi->pemberi->name }}</p>
+                            <p>Jadwal: {{ $sesi->jadwal_mulai }}</p>
+                            <p>Durasi: {{ $sesi->durasi_jam }} jam</p>
+                            <p>Lokasi: {{ $sesi->lokasi }}</p>
+                            <p>Status: {{ ucfirst($sesi->status) }}</p>
+                        </div>
+                    @empty
+                        <p class="text-zinc-500">Belum ada sesi yang diajukan.</p>
+                    @endforelse
+                </section>
+            </div>
+        </div>
+    </flux:main>
+</x-layouts::app.sidebar>
