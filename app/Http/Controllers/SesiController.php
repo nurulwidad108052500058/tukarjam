@@ -142,6 +142,15 @@ class SesiController extends Controller
 
         return back()->with('success', 'Konfirmasi penyelesaian sesi berhasil dikirim.');
     }
+    public function riwayatTransaksi(string $current_team): View
+    {
+        $transaksi = TransaksiKredit::with('sesi')
+            ->where('user_id', auth()->id())
+            ->latest()
+            ->get();
+
+        return view('sesi.riwayat-transaksi', compact('transaksi'));
+    }
     public function create(string $current_team, Skill $skill): View
     {
         if (!$skill->is_aktif || $skill->user_id === auth()->id()) {

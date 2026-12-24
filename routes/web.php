@@ -48,6 +48,9 @@ Route::prefix('{current_team}')
 
         Route::post('sesi/{sesi}/konfirmasi-selesai', [SesiController::class, 'konfirmasiSelesai'])
             ->name('sesi.konfirmasiSelesai');
+
+        Route::get('riwayat-transaksi', [SesiController::class, 'riwayatTransaksi'])
+            ->name('sesi.riwayatTransaksi');
     });
 
 require __DIR__ . '/settings.php';
