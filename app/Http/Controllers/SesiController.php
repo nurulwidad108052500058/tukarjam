@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Skill;
 use App\Models\Sesi;
+use App\Models\User;
+use App\Models\TransaksiKredit;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
@@ -48,6 +51,96 @@ class SesiController extends Controller
         ]);
 
         return back()->with('success', 'Pengajuan sesi berhasil ditolak.');
+    }
+
+
+    public function batalkan(string $current_team, Sesi $sesi)
+    {
+        abort_unless(
+            in_array(auth()->id(), [$sesi->pemberi_id, $sesi->penerima_id]),
+            403
+        );
+
+        abort_if($sesi->status === 'selesai', 403);
+
+        $sesi->update([
+            'status' => 'dibatalkan',
+        ]);
+
+        return back()->with('success', 'Sesi berhasil dibatalkan.');
+    }
+
+    public function konfirmasiSelesai(string $current_team, Sesi $sesi)
+    {
+        DB::transaction(function () use ($sesi) {
+            $sesi = Sesi::whereKey($sesi->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            abort_unless(
+                in_array(auth()->id(), [$sesi->pemberi_id, $sesi->penerima_id]),
+                403
+            );
+
+            abort_unless($sesi->status === 'diterima', 403);
+
+            if (auth()->id() === $sesi->pemberi_id) {
+                $sesi->konfirmasi_pemberi = true;
+            } else {
+                $sesi->konfirmasi_penerima = true;
+            }
+
+            $sesi->save();
+
+            if ($sesi->konfirmasi_pemberi && $sesi->konfirmasi_penerima) {
+                $users = User::whereIn('id', [
+                    $sesi->pemberi_id,
+                    $sesi->penerima_id,
+                ])
+                    ->orderBy('id')
+                    ->lockForUpdate()
+                    ->get()
+                    ->keyBy('id');
+
+                $pemberi = $users->get($sesi->pemberi_id);
+                $penerima = $users->get($sesi->penerima_id);
+
+                abort_unless(
+                    $penerima->saldo_jam >= $sesi->durasi_jam,
+                    400,
+                    'Saldo penerima tidak mencukupi.'
+                );
+
+                $penerima->saldo_jam -= $sesi->durasi_jam;
+                $pemberi->saldo_jam += $sesi->durasi_jam;
+
+                $penerima->save();
+                $pemberi->save();
+
+                $debit = new TransaksiKredit();
+                $debit->user_id = $penerima->id;
+                $debit->sesi_id = $sesi->id;
+                $debit->tipe = 'debit';
+                $debit->jumlah_jam = $sesi->durasi_jam;
+                $debit->saldo_setelah = $penerima->saldo_jam;
+                $debit->keterangan = 'Pembayaran sesi ' . $sesi->id;
+                $debit->save();
+
+                $kredit = new TransaksiKredit();
+                $kredit->user_id = $pemberi->id;
+                $kredit->sesi_id = $sesi->id;
+                $kredit->tipe = 'kredit';
+                $kredit->jumlah_jam = $sesi->durasi_jam;
+                $kredit->saldo_setelah = $pemberi->saldo_jam;
+                $kredit->keterangan = 'Penerimaan sesi ' . $sesi->id;
+                $kredit->save();
+
+                $sesi->status = 'selesai';
+                $sesi->save();
+            }
+        });
+
+        return back()->with('success', 'Konfirmasi penyelesaian sesi berhasil dikirim.');
     }
     public function create(string $current_team, Skill $skill): View
     {

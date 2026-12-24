@@ -17,6 +17,17 @@
                             <p>Lokasi: {{ $sesi->lokasi }}</p>
                             <p>Status: {{ ucfirst($sesi->status) }}</p>
 
+                            @if ($sesi->status !== 'selesai' && $sesi->status !== 'dibatalkan')
+                                <form method="POST"
+                                    action="{{ route('sesi.batalkan', ['current_team' => request()->route('current_team'), 'sesi' => $sesi->id]) }}"
+                                    class="mt-4">
+                                    @csrf
+                                    <button type="submit" class="rounded-lg bg-red-600 px-4 py-2 text-white">
+                                        Batalkan Sesi
+                                    </button>
+                                </form>
+                            @endif
+
                             @if ($sesi->status === 'diajukan')
                                 <div class="mt-4 flex gap-2">
                                     <form method="POST"
@@ -36,6 +47,19 @@
                                     </form>
                                 </div>
                             @endif
+
+                            @if ($sesi->status === 'diterima' && !$sesi->konfirmasi_pemberi)
+                                <form method="POST"
+                                    action="{{ route('sesi.konfirmasiSelesai', ['current_team' => request()->route('current_team'), 'sesi' => $sesi->id]) }}"
+                                    class="mt-4">
+                                    @csrf
+                                    <button type="submit" class="rounded-lg bg-green-600 px-4 py-2 text-white">
+                                        Konfirmasi Selesai
+                                    </button>
+                                </form>
+                            @elseif ($sesi->konfirmasi_pemberi)
+                                <p class="mt-4 text-sm text-green-600">Kamu sudah mengonfirmasi penyelesaian.</p>
+                            @endif
                         </div>
                     @empty
                         <p class="text-zinc-500">Belum ada sesi masuk.</p>
@@ -53,6 +77,30 @@
                             <p>Durasi: {{ $sesi->durasi_jam }} jam</p>
                             <p>Lokasi: {{ $sesi->lokasi }}</p>
                             <p>Status: {{ ucfirst($sesi->status) }}</p>
+
+                            @if ($sesi->status !== 'selesai' && $sesi->status !== 'dibatalkan')
+                                <form method="POST"
+                                    action="{{ route('sesi.batalkan', ['current_team' => request()->route('current_team'), 'sesi' => $sesi->id]) }}"
+                                    class="mt-4">
+                                    @csrf
+                                    <button type="submit" class="rounded-lg bg-red-600 px-4 py-2 text-white">
+                                        Batalkan Sesi
+                                    </button>
+                                </form>
+                            @endif
+
+                            @if ($sesi->status === 'diterima' && !$sesi->konfirmasi_penerima)
+                                <form method="POST"
+                                    action="{{ route('sesi.konfirmasiSelesai', ['current_team' => request()->route('current_team'), 'sesi' => $sesi->id]) }}"
+                                    class="mt-4">
+                                    @csrf
+                                    <button type="submit" class="rounded-lg bg-green-600 px-4 py-2 text-white">
+                                        Konfirmasi Selesai
+                                    </button>
+                                </form>
+                            @elseif ($sesi->konfirmasi_penerima)
+                                <p class="mt-4 text-sm text-green-600">Kamu sudah mengonfirmasi penyelesaian.</p>
+                            @endif
                         </div>
                     @empty
                         <p class="text-zinc-500">Belum ada sesi yang diajukan.</p>
