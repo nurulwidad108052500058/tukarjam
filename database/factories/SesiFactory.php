@@ -21,24 +21,32 @@ class SesiFactory extends Factory
             ->inRandomOrder()
             ->first() ?? User::factory()->create();
 
+        $durasiJam = fake()->numberBetween(1, 3);
+
         $status = fake()->randomElement([
             'diajukan',
             'diterima',
             'ditolak',
             'dibatalkan',
-            'selesai',
         ]);
+
+        if (
+            in_array($status, ['diajukan', 'diterima'])
+            && $penerima->saldoTersedia() < $durasiJam
+        ) {
+            $status = 'ditolak';
+        }
 
         return [
             'skill_id' => $skill->id,
             'pemberi_id' => $skill->user_id,
             'penerima_id' => $penerima->id,
             'jadwal_mulai' => fake()->dateTimeBetween('+1 day', '+30 days'),
-            'durasi_jam' => fake()->numberBetween(1, 3),
+            'durasi_jam' => $durasiJam,
             'lokasi' => fake()->city(),
             'status' => $status,
-            'konfirmasi_pemberi' => $status === 'selesai',
-            'konfirmasi_penerima' => $status === 'selesai',
+            'konfirmasi_pemberi' => false,
+            'konfirmasi_penerima' => false,
             'catatan' => fake()->optional()->sentence(),
         ];
     }

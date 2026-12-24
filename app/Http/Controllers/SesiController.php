@@ -29,6 +29,7 @@ class SesiController extends Controller
             'sesiSebagaiPenerima'
         ));
     }
+
     public function terima(string $current_team, Sesi $sesi)
     {
         abort_unless($sesi->pemberi_id === auth()->id(), 403);
@@ -52,7 +53,6 @@ class SesiController extends Controller
 
         return back()->with('success', 'Pengajuan sesi berhasil ditolak.');
     }
-
 
     public function batalkan(string $current_team, Sesi $sesi)
     {
@@ -105,8 +105,10 @@ class SesiController extends Controller
                 $pemberi = $users->get($sesi->pemberi_id);
                 $penerima = $users->get($sesi->penerima_id);
 
+                $saldoTersedia = $penerima->saldoTersedia() + $sesi->durasi_jam;
+
                 abort_unless(
-                    $penerima->saldo_jam >= $sesi->durasi_jam,
+                    $saldoTersedia >= $sesi->durasi_jam,
                     400,
                     'Saldo penerima tidak mencukupi.'
                 );
@@ -142,6 +144,7 @@ class SesiController extends Controller
 
         return back()->with('success', 'Konfirmasi penyelesaian sesi berhasil dikirim.');
     }
+
     public function riwayatTransaksi(string $current_team): View
     {
         $transaksi = TransaksiKredit::with('sesi')
@@ -151,6 +154,7 @@ class SesiController extends Controller
 
         return view('sesi.riwayat-transaksi', compact('transaksi'));
     }
+
     public function create(string $current_team, Skill $skill): View
     {
         if (!$skill->is_aktif || $skill->user_id === auth()->id()) {

@@ -9,6 +9,8 @@ class SesiSeeder extends Seeder
 {
     public function run(): void
     {
-        Sesi::factory(20)->create();
+        for ($i = 0; $i < 20; $i++) {
+            Sesi::factory()->create();
+        }
     }
 }
