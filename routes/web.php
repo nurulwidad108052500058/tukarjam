@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\KategoriSkillController;
+use App\Http\Controllers\SesiController;
 use App\Http\Controllers\SkillController;
 use App\Http\Middleware\EnsureTeamMembership;
 use Illuminate\Support\Facades\Route;
@@ -25,6 +26,31 @@ Route::prefix('{current_team}')
 
         Route::get('katalog/{skill}', [KatalogController::class, 'show'])
             ->name('katalog.show');
+
+        // Route Pengajuan Sesi
+        Route::get('sesi/{skill}/create', [SesiController::class, 'create'])
+            ->name('sesi.create');
+
+        Route::post('sesi/{skill}', [SesiController::class, 'store'])
+            ->name('sesi.store');
+
+        Route::get('sesi', [SesiController::class, 'index'])
+            ->name('sesi.index');
+
+        Route::post('sesi/{sesi}/terima', [SesiController::class, 'terima'])
+            ->name('sesi.terima');
+
+        Route::post('sesi/{sesi}/tolak', [SesiController::class, 'tolak'])
+            ->name('sesi.tolak');
+
+        Route::post('sesi/{sesi}/batalkan', [SesiController::class, 'batalkan'])
+            ->name('sesi.batalkan');
+
+        Route::post('sesi/{sesi}/konfirmasi-selesai', [SesiController::class, 'konfirmasiSelesai'])
+            ->name('sesi.konfirmasiSelesai');
+
+        Route::get('riwayat-transaksi', [SesiController::class, 'riwayatTransaksi'])
+            ->name('sesi.riwayatTransaksi');
     });
 
 require __DIR__.'/settings.php';
