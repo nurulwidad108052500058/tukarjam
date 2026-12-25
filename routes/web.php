@@ -2,10 +2,10 @@
 
 use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\KategoriSkillController;
+use App\Http\Controllers\SesiController;
 use App\Http\Controllers\SkillController;
 use App\Http\Middleware\EnsureTeamMembership;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\SesiController;
 
 Route::view('/', 'welcome')->name('home');
 
@@ -53,4 +53,4 @@ Route::prefix('{current_team}')
             ->name('sesi.riwayatTransaksi');
     });
 
-require __DIR__ . '/settings.php';
+require __DIR__.'/settings.php';

@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Skill;
 use App\Models\Sesi;
-use App\Models\User;
+use App\Models\Skill;
 use App\Models\TransaksiKredit;
-use Illuminate\Support\Facades\DB;
+use App\Models\User;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class SesiController extends Controller
 {
@@ -30,7 +31,7 @@ class SesiController extends Controller
         ));
     }
 
-    public function terima(string $current_team, Sesi $sesi)
+    public function terima(string $current_team, Sesi $sesi): RedirectResponse
     {
         abort_unless($sesi->pemberi_id === auth()->id(), 403);
         abort_unless($sesi->status === 'diajukan', 403);
@@ -42,7 +43,7 @@ class SesiController extends Controller
         return back()->with('success', 'Pengajuan sesi berhasil diterima.');
     }
 
-    public function tolak(string $current_team, Sesi $sesi)
+    public function tolak(string $current_team, Sesi $sesi): RedirectResponse
     {
         abort_unless($sesi->pemberi_id === auth()->id(), 403);
         abort_unless($sesi->status === 'diajukan', 403);
@@ -54,7 +55,7 @@ class SesiController extends Controller
         return back()->with('success', 'Pengajuan sesi berhasil ditolak.');
     }
 
-    public function batalkan(string $current_team, Sesi $sesi)
+    public function batalkan(string $current_team, Sesi $sesi): RedirectResponse
     {
         abort_unless(
             in_array(auth()->id(), [$sesi->pemberi_id, $sesi->penerima_id]),
@@ -70,8 +71,10 @@ class SesiController extends Controller
         return back()->with('success', 'Sesi berhasil dibatalkan.');
     }
 
-    public function konfirmasiSelesai(string $current_team, Sesi $sesi)
-    {
+    public function konfirmasiSelesai(
+        string $current_team,
+        Sesi $sesi
+    ): RedirectResponse {
         DB::transaction(function () use ($sesi) {
             $sesi = Sesi::whereKey($sesi->id)
                 ->lockForUpdate()
@@ -119,23 +122,21 @@ class SesiController extends Controller
                 $penerima->save();
                 $pemberi->save();
 
-                $debit = new TransaksiKredit();
-                $debit->user_id = $penerima->id;
+                $debit = new TransaksiKredit;
                 $debit->sesi_id = $sesi->id;
                 $debit->tipe = 'debit';
                 $debit->jumlah_jam = $sesi->durasi_jam;
-                $debit->saldo_setelah = $penerima->saldo_jam;
-                $debit->keterangan = 'Pembayaran sesi ' . $sesi->id;
-                $debit->save();
+                $debit->saldo_setelah = max(0, $penerima->saldo_jam);
+                $debit->keterangan = 'Pembayaran sesi '.$sesi->id;
+                $penerima->transaksiKredits()->save($debit);
 
-                $kredit = new TransaksiKredit();
-                $kredit->user_id = $pemberi->id;
+                $kredit = new TransaksiKredit;
                 $kredit->sesi_id = $sesi->id;
                 $kredit->tipe = 'kredit';
                 $kredit->jumlah_jam = $sesi->durasi_jam;
-                $kredit->saldo_setelah = $pemberi->saldo_jam;
-                $kredit->keterangan = 'Penerimaan sesi ' . $sesi->id;
-                $kredit->save();
+                $kredit->saldo_setelah = max(0, $pemberi->saldo_jam);
+                $kredit->keterangan = 'Penerimaan sesi '.$sesi->id;
+                $pemberi->transaksiKredits()->save($kredit);
 
                 $sesi->status = 'selesai';
                 $sesi->save();
@@ -157,16 +158,19 @@ class SesiController extends Controller
 
     public function create(string $current_team, Skill $skill): View
     {
-        if (!$skill->is_aktif || $skill->user_id === auth()->id()) {
+        if (! $skill->is_aktif || $skill->user_id === auth()->id()) {
             abort(404);
         }
 
         return view('sesi.create', compact('skill'));
     }
 
-    public function store(Request $request, string $current_team, Skill $skill)
-    {
-        if (!$skill->is_aktif || $skill->user_id === auth()->id()) {
+    public function store(
+        Request $request,
+        string $current_team,
+        Skill $skill
+    ): RedirectResponse {
+        if (! $skill->is_aktif || $skill->user_id === auth()->id()) {
             abort(404);
         }
 

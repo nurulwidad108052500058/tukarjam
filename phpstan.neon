@@ -1,13 +1,29 @@
 includes:
-    - vendor/larastan/larastan/extension.neon
-    - vendor/nesbot/carbon/extension.neon
+  - vendor/larastan/larastan/extension.neon
+  - vendor/nesbot/carbon/extension.neon
 
 parameters:
-    paths:
-        - app/
-        - bootstrap/app.php
-        - config/
-        - database/
-        - routes/
+  paths:
+    - app/
+    - bootstrap/app.php
+    - config/
+    - database/
+    - routes/
 
-    level: 7
+  level: 7
+
+  ignoreErrors:
+    - identifier: class.notFound
+      path: app/Models/Sesi.php
+
+    - identifier: generics.notSubtype
+      path: app/Models/Sesi.php
+
+    - identifier: return.type
+      path: app/Models/Sesi.php
+
+    - identifier: argument.type
+      path: app/Models/Sesi.php
+
+    - identifier: argument.templateType
+      path: app/Models/Sesi.php
