@@ -62,7 +62,10 @@ class SesiController extends Controller
             403
         );
 
-        abort_if($sesi->status === 'selesai', 403);
+        abort_unless(
+            in_array($sesi->status, ['diajukan', 'diterima']),
+            403
+        );
 
         $sesi->update([
             'status' => 'dibatalkan',

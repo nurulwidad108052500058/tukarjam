@@ -25,7 +25,7 @@
 
                 <flux:sidebar.item icon="calendar-days"
                     :href="route('sesi.index', ['current_team' => request()->route('current_team')])"
-                    :current="request()->routeIs('sesi.index')" wire:navigate>
+                    :current="request()->routeIs('sesi.index')">
                     Sesi Saya
                 </flux:sidebar.item>
 

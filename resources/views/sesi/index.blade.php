@@ -98,7 +98,7 @@
                                     </p>
                                 @endif
 
-                                @if ($sesi->status !== 'selesai' && $sesi->status !== 'dibatalkan')
+                                @if (in_array($sesi->status, ['diajukan', 'diterima']))
                                     <form method="POST"
                                         action="{{ route('sesi.batalkan', ['current_team' => request()->route('current_team'), 'sesi' => $sesi->id]) }}"
                                         data-confirm data-confirm-title="Batalkan sesi?"
@@ -173,7 +173,7 @@
                                     </p>
                                 @endif
 
-                                @if ($sesi->status !== 'selesai' && $sesi->status !== 'dibatalkan')
+                                @if (in_array($sesi->status, ['diajukan', 'diterima']))
                                     <form method="POST"
                                         action="{{ route('sesi.batalkan', ['current_team' => request()->route('current_team'), 'sesi' => $sesi->id]) }}"
                                         data-confirm data-confirm-title="Batalkan sesi?"
