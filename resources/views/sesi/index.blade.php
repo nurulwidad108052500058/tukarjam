@@ -57,6 +57,7 @@
                             </div>
 
                             <div class="mt-4 flex flex-wrap gap-2">
+                                @include('ulasan.tombol')
                                 @if ($sesi->status === 'diajukan')
                                     <form method="POST"
                                         action="{{ route('sesi.terima', ['current_team' => request()->route('current_team'), 'sesi' => $sesi->id]) }}"
@@ -156,6 +157,7 @@
                             </div>
 
                             <div class="mt-4 flex flex-wrap gap-2">
+                                @include('ulasan.tombol')
                                 @if ($sesi->status === 'diterima' && !$sesi->konfirmasi_penerima)
                                     <form method="POST"
                                         action="{{ route('sesi.konfirmasiSelesai', ['current_team' => request()->route('current_team'), 'sesi' => $sesi->id]) }}"

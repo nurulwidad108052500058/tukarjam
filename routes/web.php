@@ -7,6 +7,7 @@ use App\Http\Controllers\SkillController;
 use App\Http\Middleware\EnsureTeamMembership;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\UlasanController;
 
 Route::view('/', 'welcome')->name('home');
 
@@ -52,6 +53,9 @@ Route::prefix('{current_team}')
 
         Route::get('riwayat-transaksi', [SesiController::class, 'riwayatTransaksi'])
             ->name('sesi.riwayatTransaksi');
+
+        Route::get('sesi/{sesi}/ulasan', [UlasanController::class, 'create'])->name('ulasan.create');
+        Route::post('sesi/{sesi}/ulasan', [UlasanController::class, 'store'])->name('ulasan.store');
     });
 
 require __DIR__.'/settings.php';
