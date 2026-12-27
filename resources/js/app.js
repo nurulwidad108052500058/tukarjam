@@ -1,5 +1,6 @@
 import $ from 'jquery';
 import DataTable from 'datatables.net-bs5';
+import './dashboard';
 
 window.$ = window.jQuery = $;
 
