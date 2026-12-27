@@ -1,7 +1,9 @@
 import $ from 'jquery';
 import DataTable from 'datatables.net-bs5';
+import Swal from 'sweetalert2';
 
 window.$ = window.jQuery = $;
+window.Swal = Swal;
 
 document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.datatable').forEach((table) => {
