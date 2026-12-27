@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             KategoriSkillSeeder::class,
             SkillSeeder::class,
             SesiSeeder::class,
+            BadgeSeeder::class,
         ]);
         // User::factory(10)->create();
 

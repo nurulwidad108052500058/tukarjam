@@ -12,4 +12,13 @@
             <canvas data-chart="doughnut" data-values="{{ json_encode($skillPopuler) }}"></canvas>
         </div>
     </div>
+
+    <div class="mt-4">
+    <h2 class="mb-2 font-semibold">Badge Saya</h2>
+    @forelse (auth()->user()->badges as $badge)
+        <span class="rounded-full bg-yellow-100 px-3 py-1 text-sm text-yellow-800">{{ $badge->nama }}</span>
+    @empty
+        <p class="text-sm text-zinc-500">Belum ada badge.</p>
+    @endforelse
+    </div>
 </x-layouts::app>
