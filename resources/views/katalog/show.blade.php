@@ -2,22 +2,15 @@
     <flux:main>
         <div class="mx-auto max-w-3xl space-y-6">
             <div>
-                <flux:button
-                    :href="route('katalog.index')"
-                    variant="ghost"
-                    icon="arrow-left"
-                >
+                <flux:button :href="route('katalog.index')" variant="ghost" icon="arrow-left">
                     Kembali ke Katalog
                 </flux:button>
             </div>
 
             <div class="rounded-xl border border-zinc-200 p-6 dark:border-zinc-700">
                 @if ($skill->photo)
-                    <img
-                        src="{{ asset('storage/' . $skill->photo) }}"
-                        alt="{{ $skill->title }}"
-                        class="mb-6 h-64 w-full rounded-lg object-cover"
-                    >
+                    <img src="{{ asset('storage/' . $skill->photo) }}" alt="{{ $skill->title }}"
+                        class="mb-6 h-64 w-full rounded-lg object-cover">
                 @endif
 
                 <div class="space-y-4">
@@ -40,6 +33,14 @@
                     <div>
                         <flux:heading size="lg">Pemilik Skill</flux:heading>
                         <p class="mt-2">{{ $skill->user->name }}</p>
+
+                        @if ($skill->user_id !== auth()->id() && $skill->is_aktif)
+                            <flux:button
+                                :href="route('sesi.create', ['current_team' => request()->route('current_team'), 'skill' => $skill->id])"
+                                variant="primary">
+                                Ajukan Sesi
+                            </flux:button>
+                        @endif
                     </div>
                 </div>
             </div>

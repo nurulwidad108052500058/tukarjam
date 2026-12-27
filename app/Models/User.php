@@ -74,4 +74,19 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     {
         return $this->hasMany(Skill::class);
     }
+
+    public function saldoTersedia(): int
+    {
+        $saldoTerpakai = (int) Sesi::where('penerima_id', $this->id)
+            ->whereIn('status', ['diajukan', 'diterima'])
+            ->sum('durasi_jam');
+
+        return $this->saldo_jam - $saldoTerpakai;
+    }
+
+    /** @return HasMany<TransaksiKredit, $this> */
+    public function transaksiKredits(): HasMany
+    {
+        return $this->hasMany(TransaksiKredit::class);
+    }
 }

@@ -19,6 +19,7 @@ class Skill extends Model
         'description',
         'level',
         'photo',
+        'is_aktif',
     ];
 
     /** @return BelongsTo<User, $this> */
