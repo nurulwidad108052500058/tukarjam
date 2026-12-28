@@ -18,7 +18,7 @@ class DashboardController extends Controller
             ->groupBy(fn (Sesi $sesi) => Carbon::parse($sesi->jadwal_mulai)->format('M Y'))
             ->map(fn ($grup) => $grup->sum('durasi_jam'));
 
-        $skillPopuler = Sesi::with('skill')->get()
+        $skillPopuler = Sesi::with('skill')->where('status', 'selesai')->get()
             ->groupBy(fn (Sesi $sesi) => $sesi->skill->title)
             ->map(fn ($grup) => $grup->count())
             ->sortDesc()
