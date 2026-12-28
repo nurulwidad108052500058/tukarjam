@@ -3,6 +3,7 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\KategoriSkillController;
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\SesiController;
 use App\Http\Controllers\SkillController;
 use App\Http\Controllers\UlasanController;
@@ -56,6 +57,9 @@ Route::prefix('{current_team}')
 
         Route::get('sesi/{sesi}/ulasan', [UlasanController::class, 'create'])->name('ulasan.create');
         Route::post('sesi/{sesi}/ulasan', [UlasanController::class, 'store'])->name('ulasan.store');
+
+        Route::get('sertifikat', [LaporanController::class, 'sertifikat'])->name('laporan.sertifikat');
+        Route::get('ekspor-sesi', [LaporanController::class, 'excel'])->name('laporan.excel');
     });
 
 require __DIR__.'/settings.php';

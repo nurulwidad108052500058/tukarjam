@@ -30,4 +30,9 @@
         <p class="text-sm text-zinc-500">Belum ada badge.</p>
     @endforelse
     </div>
+
+    <div class="mt-4 flex gap-2">
+        <a href="{{ route('laporan.sertifikat') }}" class="rounded-lg bg-blue-600 px-4 py-2 text-sm text-white">Unduh Sertifikat</a>
+        <a href="{{ route('laporan.excel') }}" class="rounded-lg bg-green-600 px-4 py-2 text-sm text-white">Ekspor Excel</a>
+    </div>
 </x-layouts::app>

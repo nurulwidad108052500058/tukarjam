@@ -33,6 +33,7 @@
                     <div>
                         <flux:heading size="lg">Pemilik Skill</flux:heading>
                         <p class="mt-2">{{ $skill->user->name }}</p>
+                        @include('ulasan.rating', ['user' => $skill->user])
 
                         @if ($skill->user_id !== auth()->id() && $skill->is_aktif)
                             <flux:button

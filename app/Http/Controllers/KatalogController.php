@@ -11,7 +11,10 @@ class KatalogController extends Controller
 {
     public function index(Request $request, string $current_team): View
     {
-        $query = Skill::with(['user', 'kategori']);
+        $query = Skill::with([
+            'user' => fn ($user) => $user->withAvg('ulasansDiterima', 'rating'),
+            'kategori',
+        ]);
 
         // Pencarian berdasarkan judul atau deskripsi
         if ($request->filled('q')) {
@@ -41,7 +44,10 @@ class KatalogController extends Controller
 
     public function show(string $current_team, Skill $skill): View
     {
-        $skill->load(['user', 'kategori']);
+        $skill->load([
+            'user' => fn ($user) => $user->withAvg('ulasansDiterima', 'rating'),
+            'kategori',
+        ]);
 
         return view('katalog.show', compact('skill'));
     }

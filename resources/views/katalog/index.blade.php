@@ -67,6 +67,8 @@
                                     Pemilik: <strong>{{ $skill->user->name }}</strong>
                                 </p>
 
+                                @include('ulasan.rating', ['user' => $skill->user])
+
                                 <flux:button
                                     :href="route('katalog.show', $skill->id)"
                                     variant="outline"
