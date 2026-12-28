@@ -1,6 +1,15 @@
 <x-layouts::app :title="__('Dashboard')">
     <livewire:pages::teams.pending-invitations-modal />
 
+<div class="mb-4 grid gap-4 md:grid-cols-3">
+    @foreach ($angka as $label => $nilai)
+        <div class="rounded-xl border border-neutral-200 p-4 dark:border-neutral-700">
+            <p class="text-sm text-zinc-500">{{ $label }}</p>
+            <p class="text-2xl font-semibold">{{ $nilai }}</p>
+        </div>
+    @endforeach
+</div>
+
     <div class="grid gap-4 md:grid-cols-2">
         <div class="rounded-xl border border-neutral-200 p-4 dark:border-neutral-700">
             <h2 class="mb-3 font-semibold">Jam Mengajar per Bulan</h2>

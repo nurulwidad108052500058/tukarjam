@@ -2,16 +2,34 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Sesi;
+use App\Models\User;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Carbon;
 
 class DashboardController extends Controller
 {
     public function __invoke(): View
     {
-        // Data contoh, diganti data sesi setelah PR Farisah di-merge
-        $jamPerBulan = ['Sep' => 4, 'Okt' => 7, 'Nov' => 5, 'Des' => 9];
-        $skillPopuler = ['Coding' => 8, 'Desain' => 5, 'Bahasa' => 3];
+        $jamPerBulan = Sesi::where('pemberi_id', auth()->id())
+            ->where('status', 'selesai')
+            ->orderBy('jadwal_mulai')
+            ->get()
+            ->groupBy(fn (Sesi $sesi) => Carbon::parse($sesi->jadwal_mulai)->format('M Y'))
+            ->map(fn ($grup) => $grup->sum('durasi_jam'));
 
-        return view('dashboard', compact('jamPerBulan', 'skillPopuler'));
+        $skillPopuler = Sesi::with('skill')->get()
+            ->groupBy(fn (Sesi $sesi) => $sesi->skill->title)
+            ->map(fn ($grup) => $grup->count())
+            ->sortDesc()
+            ->take(5);
+
+        $angka = [
+            'Total User' => User::count(),
+            'Total Sesi' => Sesi::count(),
+            'Jam Tertukar' => Sesi::where('status', 'selesai')->sum('durasi_jam'),
+        ];
+
+        return view('dashboard', compact('jamPerBulan', 'skillPopuler', 'angka'));
     }
 }
