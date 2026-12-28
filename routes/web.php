@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\KategoriSkillController;
 use App\Http\Controllers\SesiController;
 use App\Http\Controllers\SkillController;
+use App\Http\Controllers\UlasanController;
 use App\Http\Middleware\EnsureTeamMembership;
 use Illuminate\Support\Facades\Route;
 
@@ -12,7 +14,7 @@ Route::view('/', 'welcome')->name('home');
 Route::prefix('{current_team}')
     ->middleware(['auth', 'verified', EnsureTeamMembership::class])
     ->group(function () {
-        Route::view('dashboard', 'dashboard')->name('dashboard');
+        Route::get('dashboard', DashboardController::class)->name('dashboard');
 
         Route::resource('kategori', KategoriSkillController::class)
             ->except('show');
@@ -51,6 +53,9 @@ Route::prefix('{current_team}')
 
         Route::get('riwayat-transaksi', [SesiController::class, 'riwayatTransaksi'])
             ->name('sesi.riwayatTransaksi');
+
+        Route::get('sesi/{sesi}/ulasan', [UlasanController::class, 'create'])->name('ulasan.create');
+        Route::post('sesi/{sesi}/ulasan', [UlasanController::class, 'store'])->name('ulasan.store');
     });
 
 require __DIR__.'/settings.php';

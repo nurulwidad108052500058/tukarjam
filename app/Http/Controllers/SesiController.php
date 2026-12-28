@@ -6,6 +6,7 @@ use App\Models\Sesi;
 use App\Models\Skill;
 use App\Models\TransaksiKredit;
 use App\Models\User;
+use App\Services\BadgeService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -145,6 +146,8 @@ class SesiController extends Controller
                 $sesi->save();
             }
         });
+
+        BadgeService::cek($sesi->pemberi);
 
         return back()->with('success', 'Konfirmasi penyelesaian sesi berhasil dikirim.');
     }
