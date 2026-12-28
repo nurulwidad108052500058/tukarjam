@@ -1,29 +1,129 @@
+```blade
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
-    <head>
-        @include('partials.head')
-    </head>
-    <body class="min-h-screen bg-white antialiased dark:bg-linear-to-b dark:from-neutral-950 dark:to-neutral-900">
-        <div class="bg-background flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">
-            <div class="flex w-full max-w-sm flex-col gap-2">
-                <a href="{{ route('home') }}" class="flex flex-col items-center gap-2 font-medium" wire:navigate>
-                    <span class="flex h-9 w-9 mb-1 items-center justify-center rounded-md">
-                        <x-app-logo-icon class="size-9 fill-current text-black dark:text-white" />
-                    </span>
-                    <span class="sr-only">{{ config('app.name', 'Laravel') }}</span>
-                </a>
-                <div class="flex flex-col gap-6">
-                    {{ $slot }}
-                </div>
-            </div>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    @include('partials.head')
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            background: #f8f7f0;
+        }
+
+        .login-left {
+            width: 50%;
+            background: #dce8dc;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+            text-align: center;
+        }
+
+        .login-left h1 {
+            color: #315b45;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .login-left p {
+            color: #536b59;
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 420px;
+        }
+
+        .login-illustration {
+            font-size: 100px;
+            margin-bottom: 25px;
+        }
+
+        .login-right {
+            width: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .login-brand {
+            color: #315b45;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .login-page {
+                flex-direction: column;
+            }
+
+            .login-left,
+            .login-right {
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .login-left {
+                padding: 35px 20px;
+            }
+
+            .login-left h1 {
+                font-size: 28px;
+            }
+
+            .login-illustration {
+                font-size: 65px;
+                margin-bottom: 10px;
+            }
+
+            .login-right {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-page">
+        <div class="login-left">
+            <div class="login-illustration">🎓</div>
+            <h1>Berbagi Ilmu, Bertukar Waktu</h1>
+            <p>
+                Selamat datang di TukarJam, tempat mahasiswa saling
+                berbagi keterampilan dan pengetahuan tanpa menggunakan uang.
+                Karena setiap waktu dan ilmu memiliki nilai.
+            </p>
         </div>
 
-        @persist('toast')
-            <flux:toast.group>
-                <flux:toast />
-            </flux:toast.group>
-        @endpersist
+        <div class="login-right">
+            <div class="login-card">
+                <div class="login-brand">TukarJam</div>
 
-        @fluxScripts
-    </body>
+                {{ $slot }}
+            </div>
+        </div>
+    </div>
+
+    @persist('toast')
+        <flux:toast.group>
+            <flux:toast />
+        </flux:toast.group>
+    @endpersist
+
+    @fluxScripts
+</body>
 </html>
+```

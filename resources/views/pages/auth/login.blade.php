@@ -1,69 +1,100 @@
-<x-layouts::auth :title="__('Log in')">
+```blade
+<x-layouts::auth :title="__('Masuk ke TukarJam')">
     <div class="flex flex-col gap-6">
-        <x-auth-header :title="__('Log in to your account')" :description="__('Enter your email and password below to log in')" />
+
+        <div class="text-center">
+            <h2 class="text-2xl font-bold text-[#315b45]">
+                Selamat Datang!
+            </h2>
+            <p class="mt-2 text-sm text-gray-500">
+                Masuk ke akun TukarJam kamu
+            </p>
+        </div>
 
         <!-- Session Status -->
-        <x-auth-session-status class="text-center" :status="session('status')" />
+        <x-auth-session-status
+            class="text-center"
+            :status="session('status')"
+        />
 
         @if ($teamInvitation)
-            <x-team-invitation-alert :invitation="$teamInvitation" :action="__('Log in')" />
+            <x-team-invitation-alert
+                :invitation="$teamInvitation"
+                :action="__('Masuk')"
+            />
         @endif
 
         <x-passkey-verify />
 
-        <form method="POST" action="{{ route('login.store') }}" class="flex flex-col gap-6">
+        <form method="POST" action="{{ route('login.store') }}" class="flex flex-col gap-5">
             @csrf
 
-            <!-- Email Address -->
+            <!-- Email -->
             <flux:input
                 name="email"
-                :label="__('Email address')"
+                :label="__('Alamat Email')"
                 :value="old('email')"
                 type="email"
                 required
                 autofocus
                 autocomplete="email"
-                placeholder="email@example.com"
+                placeholder="nama@email.com"
             />
 
             <!-- Password -->
             <div class="relative">
                 <flux:input
                     name="password"
-                    :label="__('Password')"
+                    :label="__('Kata Sandi')"
                     type="password"
                     required
                     autocomplete="current-password"
-                    :placeholder="__('Password')"
+                    :placeholder="__('Masukkan kata sandi')"
                     viewable
                 />
 
                 @if (Route::has('password.request'))
-                    <flux:link class="absolute top-0 text-sm end-0" :href="route('password.request')" wire:navigate>
-                        {{ __('Forgot your password?') }}
+                    <flux:link
+                        class="absolute top-0 text-sm end-0"
+                        :href="route('password.request')"
+                        wire:navigate
+                    >
+                        Lupa kata sandi?
                     </flux:link>
                 @endif
             </div>
 
             <!-- Remember Me -->
-            <flux:checkbox name="remember" :label="__('Remember me')" :checked="old('remember')" />
+            <flux:checkbox
+                name="remember"
+                :label="__('Ingat saya')"
+                :checked="old('remember')"
+            />
 
-            <div class="flex items-center justify-end">
-                <flux:button variant="primary" type="submit" class="w-full" data-test="login-button">
-                    {{ __('Log in') }}
-                </flux:button>
-            </div>
+            <!-- Login Button -->
+            <flux:button
+                variant="primary"
+                type="submit"
+                class="w-full"
+                data-test="login-button"
+            >
+                Masuk ke TukarJam
+            </flux:button>
         </form>
 
-        <div class="space-x-1 text-sm text-center rtl:space-x-reverse text-zinc-600 dark:text-zinc-400">
-            <span>{{ __('Don\'t have an account?') }}</span>
+        <!-- Register -->
+        <div class="text-sm text-center text-gray-600">
+            Belum punya akun?
+
             <flux:link
                 :href="$teamInvitation ? route('register', ['invitation' => $teamInvitation['code']]) : route('register')"
                 data-test="register-link"
                 wire:navigate
             >
-                {{ __('Sign up') }}
+                Daftar sekarang
             </flux:link>
         </div>
+
     </div>
 </x-layouts::auth>
+```
