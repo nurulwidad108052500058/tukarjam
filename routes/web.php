@@ -1,13 +1,13 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\KategoriSkillController;
 use App\Http\Controllers\SesiController;
 use App\Http\Controllers\SkillController;
+use App\Http\Controllers\UlasanController;
 use App\Http\Middleware\EnsureTeamMembership;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\UlasanController;
 
 Route::view('/', 'welcome')->name('home');
 

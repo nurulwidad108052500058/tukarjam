@@ -11,19 +11,3 @@ parameters:
     - routes/
 
   level: 7
-
-  ignoreErrors:
-    - identifier: class.notFound
-      path: app/Models/Sesi.php
-
-    - identifier: generics.notSubtype
-      path: app/Models/Sesi.php
-
-    - identifier: return.type
-      path: app/Models/Sesi.php
-
-    - identifier: argument.type
-      path: app/Models/Sesi.php
-
-    - identifier: argument.templateType
-      path: app/Models/Sesi.php

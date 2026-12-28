@@ -9,16 +9,16 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-public function up(): void
-{
-    Schema::create('badges', function (Blueprint $table) {
-        $table->id();
-        $table->string('nama')->unique();
-        $table->string('deskripsi')->nullable();
-        $table->unsignedInteger('syarat_jam');
-        $table->timestamps();
-    });
-}
+    public function up(): void
+    {
+        Schema::create('badges', function (Blueprint $table) {
+            $table->id();
+            $table->string('nama')->unique();
+            $table->string('deskripsi')->nullable();
+            $table->unsignedInteger('syarat_jam');
+            $table->timestamps();
+        });
+    }
 
     /**
      * Reverse the migrations.

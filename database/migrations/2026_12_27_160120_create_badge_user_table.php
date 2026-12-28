@@ -9,15 +9,15 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-public function up(): void
-{
-    Schema::create('badge_user', function (Blueprint $table) {
-        $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-        $table->foreignId('badge_id')->constrained()->cascadeOnDelete();
-        $table->timestamp('diraih_pada')->useCurrent();
-        $table->primary(['user_id', 'badge_id']);
-    });
-}
+    public function up(): void
+    {
+        Schema::create('badge_user', function (Blueprint $table) {
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('badge_id')->constrained()->cascadeOnDelete();
+            $table->timestamp('diraih_pada')->useCurrent();
+            $table->primary(['user_id', 'badge_id']);
+        });
+    }
 
     /**
      * Reverse the migrations.

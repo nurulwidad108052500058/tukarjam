@@ -9,19 +9,19 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-public function up(): void
-{
-    Schema::create('ulasans', function (Blueprint $table) {
-        $table->id();
-        $table->foreignId('sesi_id')->constrained('sesis')->cascadeOnDelete();
-        $table->foreignId('reviewer_id')->constrained('users')->cascadeOnDelete();
-        $table->foreignId('reviewee_id')->constrained('users')->cascadeOnDelete();
-        $table->unsignedTinyInteger('rating');
-        $table->text('komentar')->nullable();
-        $table->timestamps();
-        $table->unique(['sesi_id', 'reviewer_id']);
-    });
-}
+    public function up(): void
+    {
+        Schema::create('ulasans', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('sesi_id')->constrained('sesis')->cascadeOnDelete();
+            $table->foreignId('reviewer_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('reviewee_id')->constrained('users')->cascadeOnDelete();
+            $table->unsignedTinyInteger('rating');
+            $table->text('komentar')->nullable();
+            $table->timestamps();
+            $table->unique(['sesi_id', 'reviewer_id']);
+        });
+    }
 
     /**
      * Reverse the migrations.
