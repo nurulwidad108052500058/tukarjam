@@ -91,6 +91,12 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         return $this->hasMany(TransaksiKredit::class);
     }
 
+    /** @return HasMany<Ulasan, $this> */
+    public function ulasansDiterima(): HasMany
+    {
+        return $this->hasMany(Ulasan::class, 'reviewee_id');
+    }
+
     /** @return BelongsToMany<Badge, $this> */
     public function badges(): BelongsToMany
     {
