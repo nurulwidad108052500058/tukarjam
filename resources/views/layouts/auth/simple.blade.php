@@ -1,4 +1,3 @@
-```blade
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
@@ -64,6 +63,28 @@
             margin-bottom: 30px;
             text-align: center;
         }
+         /* Memperjelas tulisan pada form login dan register */
+        .login-right {
+            color: #34483D;
+        }
+
+        .login-right h1,
+        .login-right h2,
+        .login-right h3,
+        .login-right p,
+        .login-right label,
+        .login-right span,
+        .login-right a {
+            color: #34483D !important;
+        }
+
+        .login-right input {
+            color: #34483D !important;
+        }
+
+        .login-right input::placeholder {
+            color: #879187 !important;
+        }
 
         @media (max-width: 768px) {
             .login-page {
@@ -126,4 +147,3 @@
     @fluxScripts
 </body>
 </html>
-```
